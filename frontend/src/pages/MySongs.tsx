@@ -1,5 +1,26 @@
 import { Link } from "react-router-dom";
 import SongCard from "../components/SongCard";
+import type { Song } from "../types/Song";
+
+//sample data songs
+const songs: Song[] = [
+  {
+    id: "1",
+    songName: "Amazing Grace",
+    songArtist: "John Newton",
+    songKey: "G",
+    chordProgression: "G - C - D - G",
+  },
+
+  {
+    id: "2",
+    songName: "How Great Art Thou",
+    songArtist: "Stuart Hine",
+    songKey: "C",
+    chordProgression: "C - F - G - C",
+  },
+];
+
 function MySongs() {
   return (
     <div className="my-songs">
@@ -19,7 +40,15 @@ function MySongs() {
       />
 
       <div className="songs-grid">
-        <SongCard />
+        {songs.map((song) => (
+          <SongCard
+            key={song.id}
+            songName={song.songName}
+            songArtist={song.songArtist}
+            songKey={song.songKey}
+            chordProgression={song.chordProgression}
+          />
+        ))}
       </div>
     </div>
   );
