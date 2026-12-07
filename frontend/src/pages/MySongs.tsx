@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import SongCard from "../components/SongCard";
 import type { Song } from "../types/Song";
-
+import { useState } from "react";
 //sample data songs
 const songs: Song[] = [
   {
@@ -22,6 +22,11 @@ const songs: Song[] = [
 ];
 
 function MySongs() {
+  const [search, setSearch] = useState("");
+
+  function handleSearch(searchValue: string) {
+    setSearch(searchValue);
+  }
   return (
     <div className="my-songs">
       <div className="songs-header-container">
@@ -37,6 +42,8 @@ function MySongs() {
         type="text"
         className="search-songs"
         placeholder=" Search by song or artist..."
+        value={search}
+        onChange={(e) => handleSearch(e.target.value)}
       />
 
       <div className="songs-grid">
