@@ -4,5 +4,5 @@ export type Song = {
   songArtist: string;
   songKey?: string;
   chordProgression: string | number;
-  isFavorite?: boolean;
+  isFavorite: boolean;
 };
