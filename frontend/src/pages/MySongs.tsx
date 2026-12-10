@@ -30,10 +30,12 @@ function MySongs() {
   }
 
   //handle search filter
-  const filteredSongs = songs.filter((song) =>
-    song.songName.toLowerCase().includes(search.toLowerCase()),
+  const filteredSongs = songs.filter(
+    (song) =>
+      song.songName.toLowerCase().includes(search.toLowerCase()) ||
+      song.songArtist.toLowerCase().includes(search.toLowerCase()),
   );
-  
+
   return (
     <div className="my-songs">
       <div className="songs-header-container">
