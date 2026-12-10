@@ -24,9 +24,16 @@ const songs: Song[] = [
 function MySongs() {
   const [search, setSearch] = useState("");
 
+  //handle search input
   function handleSearch(searchValue: string) {
     setSearch(searchValue);
   }
+
+  //handle search filter
+  const filteredSongs = songs.filter((song) =>
+    song.songName.toLowerCase().includes(search.toLowerCase()),
+  );
+  
   return (
     <div className="my-songs">
       <div className="songs-header-container">
@@ -47,7 +54,7 @@ function MySongs() {
       />
 
       <div className="songs-grid">
-        {songs.map((song) => (
+        {filteredSongs.map((song) => (
           <SongCard
             key={song.id}
             songName={song.songName}
