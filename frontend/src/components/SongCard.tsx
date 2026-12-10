@@ -1,5 +1,4 @@
 import { Heart } from "lucide-react";
-import { useState } from "react";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 
 interface Props {
@@ -7,10 +6,18 @@ interface Props {
   songArtist: string;
   songKey?: string;
   chordProgression: string | number;
+  isFavorite: boolean;
+  onToggleFavorite: () => void;
 }
 
-function SongCard({ songName, songArtist, songKey, chordProgression }: Props) {
-  const [isFavorite, setIsFavorite] = useState(false);
+function SongCard({
+  songName,
+  songArtist,
+  songKey,
+  chordProgression,
+  isFavorite,
+  onToggleFavorite,
+}: Props) {
   return (
     <div className="song-card">
       <img
@@ -30,7 +37,7 @@ function SongCard({ songName, songArtist, songKey, chordProgression }: Props) {
       <button
         className="favorite-button"
         type="button"
-        onClick={() => setIsFavorite(!isFavorite)}
+        onClick={onToggleFavorite}
       >
         {" "}
         <Heart

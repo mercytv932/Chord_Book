@@ -3,13 +3,14 @@ import SongCard from "../components/SongCard";
 import type { Song } from "../types/Song";
 import { useState } from "react";
 //sample data songs
-const songs: Song[] = [
+const sampleSongs: Song[] = [
   {
     id: "1",
     songName: "Amazing Grace",
     songArtist: "John Newton",
     songKey: "G",
     chordProgression: "G - C - D - G",
+    isFavorite: false,
   },
 
   {
@@ -18,11 +19,13 @@ const songs: Song[] = [
     songArtist: "Stuart Hine",
     songKey: "C",
     chordProgression: "C - F - G - C",
+    isFavorite: false,
   },
 ];
 
 function MySongs() {
   const [search, setSearch] = useState("");
+  const [songs, setSongs] = useState<Song[]>(sampleSongs)
 
   //handle search input
   function handleSearch(searchValue: string) {
@@ -35,6 +38,14 @@ function MySongs() {
       song.songName.toLowerCase().includes(search.toLowerCase()) ||
       song.songArtist.toLowerCase().includes(search.toLowerCase()),
   );
+
+  //toggleFavorite songs function
+  function toggleFavorite (id: string){
+    setSongs((prevSongs) => prevSongs.map((song) =>
+      song.id === id ? { ... song, isFavorite: !song.isFavorite} :song
+    )
+  )
+  }
 
   return (
     <div className="my-songs">
@@ -63,6 +74,8 @@ function MySongs() {
             songArtist={song.songArtist}
             songKey={song.songKey}
             chordProgression={song.chordProgression}
+
+            isFavorite={song.isFavorite}onToggleFavorite={() => toggleFavorite(song.id)}
           />
         ))}
       </div>
