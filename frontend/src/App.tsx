@@ -1,6 +1,7 @@
 import "./App.css";
 import { Routes, Route, Navigate } from "react-router-dom";
-
+import { useState } from "react";
+import type { Song } from "./types/Song";
 import Login from "./pages/Login";
 import SignUp from "./pages/SignUp";
 import Home from "./pages/Home";
@@ -10,7 +11,38 @@ import Favorites from "./pages/Favorites";
 import AppLayout from "./components/AppLayout";
 import AddSong from "./pages/AddSong";
 
+//sample data songs
+const sampleSongs: Song[] = [
+  {
+    id: "1",
+    songName: "Amazing Grace",
+    songArtist: "John Newton",
+    songKey: "G",
+    chordProgression: "G - C - D - G",
+    isFavorite: false,
+  },
+
+  {
+    id: "2",
+    songName: "How Great Art Thou",
+    songArtist: "Stuart Hine",
+    songKey: "C",
+    chordProgression: "C - F - G - C",
+    isFavorite: false,
+  },
+];
+
 function App() {
+  const [songs, setSongs] = useState<Song[]>(sampleSongs);
+
+  //toggleFavorite songs function
+  function toggleFavorite(id: string) {
+    setSongs((prevSongs) =>
+      prevSongs.map((song) =>
+        song.id === id ? { ...song, isFavorite: !song.isFavorite } : song,
+      ),
+    );
+  }
   return (
     <>
       <Routes>
@@ -20,9 +52,17 @@ function App() {
         <Route element={<AppLayout />}>
           <Route path="/home" element={<Home />}></Route>
           <Route path="songs/new" element={<AddSong />}></Route>
-          <Route path="/mysongs" element={<MySongs />}></Route>
+          <Route
+            path="/mysongs"
+            element={<MySongs songs={songs} toggleFavorite={toggleFavorite} />}
+          ></Route>
           <Route path="/songdetails/:id" element={<SongDetails />}></Route>
-          <Route path="/favorites" element={<Favorites />}></Route>
+          <Route
+            path="/favorites"
+            element={
+              <Favorites songs={songs} toggleFavorite={toggleFavorite} />
+            }
+          ></Route>
         </Route>
       </Routes>
     </>

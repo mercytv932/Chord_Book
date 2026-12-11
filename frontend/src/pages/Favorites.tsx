@@ -1,6 +1,12 @@
 import SongCard from "../components/SongCard";
+import type { Song } from "../types/Song";
 
-function Favorites() {
+interface Props {
+  songs: Song[];
+  toggleFavorite: (id: string) => void;
+}
+
+function Favorites({ songs, toggleFavorite }: Props) {
   return (
     <div className="favorites">
       <div className="favorites-header">
@@ -17,7 +23,6 @@ function Favorites() {
 
       <div className="favorites-songs">
         <SongCard />
-        {/* SongCard components go here */}
       </div>
     </div>
   );
