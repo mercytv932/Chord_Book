@@ -61,4 +61,3 @@ function MySongs({ songs, toggleFavorite }: Props) {
 }
 
 export default MySongs;
-//Song card will be here

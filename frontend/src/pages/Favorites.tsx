@@ -56,5 +56,3 @@ function Favorites({ songs, toggleFavorite }: Props) {
 }
 
 export default Favorites;
-
-// The song card belongs here
