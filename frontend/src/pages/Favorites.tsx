@@ -7,6 +7,9 @@ interface Props {
 }
 
 function Favorites({ songs, toggleFavorite }: Props) {
+  //Go through all the songs and keep only the ones whose isFavorite is true.
+  const favoriteSongs = songs.filter((song) => song.isFavorite);
+
   return (
     <div className="favorites">
       <div className="favorites-header">
@@ -22,7 +25,17 @@ function Favorites({ songs, toggleFavorite }: Props) {
       />
 
       <div className="favorites-songs">
-        <SongCard />
+        {favoriteSongs.map((song) => (
+          <SongCard
+            key={song.id}
+            songName={song.songName}
+            songArtist={song.songArtist}
+            songKey={song.songKey}
+            chordProgression={song.chordProgression}
+            isFavorite={song.isFavorite}
+            onToggleFavorite={() => toggleFavorite(song.id)}
+          />
+        ))}
       </div>
     </div>
   );
