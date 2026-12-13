@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 import type { Song } from "../types/Song";
 
@@ -7,9 +7,15 @@ interface props {
 }
 
 function SongDetails({ songs }: props) {
+  const { id } = useParams();
+  const song = songs.find((song) => song.id === id);
+
+  if (!song) {
+    return <p>Song not found.</p>;
+  }
   return (
     <div className="song-details-container">
-      <Link to="/songs">←</Link>
+      <Link to="/mysongs">←</Link>
       <div className="song-detail">
         <img
           src={songCardImage}
@@ -17,15 +23,15 @@ function SongDetails({ songs }: props) {
           className="song-cover-image"
         />
         <div>
-          <h1>Song.Title</h1>
-          <p>Song.Artist</p>
-          <h4>Song.Key</h4>
+          <h1>{song.songName}</h1>
+          <p>{song.songArtist}</p>
+          <h4>{song.songKey}</h4>
         </div>
       </div>
       <div className="chords-container">
         <h3>Chord Progression</h3>
         <p>Play the chords in this order </p>
-        <p>G - C - G - D</p>
+        <p>{song.chordProgression}</p>
       </div>
     </div>
   );

@@ -31,7 +31,7 @@ function SongCard({
       />
       <div className="song-card-content">
         <div className="song-info">
-          <Link to={`/mysongs/:${id}`}>
+          <Link to={`/songdetails/${id}`}>
             <h3>{songName}</h3>
           </Link>
           <p>{songArtist}</p>
