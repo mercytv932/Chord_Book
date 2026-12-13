@@ -1,4 +1,5 @@
 import { Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 
 interface Props {
@@ -30,7 +31,9 @@ function SongCard({
       />
       <div className="song-card-content">
         <div className="song-info">
-          <h3>{songName}</h3>
+          <Link to={`/mysongs/:${id}`}>
+            <h3>{songName}</h3>
+          </Link>
           <p>{songArtist}</p>
           <p>{songKey}</p>
         </div>
