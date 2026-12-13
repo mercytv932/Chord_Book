@@ -46,6 +46,7 @@ function MySongs({ songs, toggleFavorite }: Props) {
       <div className="songs-grid">
         {filteredSongs.map((song) => (
           <SongCard
+            id={song.id}
             key={song.id}
             songName={song.songName}
             songArtist={song.songArtist}

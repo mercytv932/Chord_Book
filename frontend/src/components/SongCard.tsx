@@ -2,6 +2,7 @@ import { Heart } from "lucide-react";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 
 interface Props {
+  id: string;
   songName: string;
   songArtist: string;
   songKey?: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 function SongCard({
+  id,
   songName,
   songArtist,
   songKey,
