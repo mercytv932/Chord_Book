@@ -56,7 +56,7 @@ function App() {
             path="/mysongs"
             element={<MySongs songs={songs} toggleFavorite={toggleFavorite} />}
           ></Route>
-          <Route path="/songdetails/:id" element={<SongDetails />}></Route>
+          <Route path="/songdetails/:id" element={<SongDetails songs={songs} />}></Route>
           <Route
             path="/favorites"
             element={

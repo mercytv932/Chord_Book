@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import songCardImage from "../assets/songCardImage.png.jpeg";
+import type { Song } from "../types/Song";
 
-function SongDetails() {
+interface props {
+  songs: Song[];
+}
+
+function SongDetails({ songs }: props) {
   return (
     <div className="song-details-container">
       <Link to="/songs">←</Link>
