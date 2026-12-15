@@ -8,6 +8,7 @@ function SongForm() {
     songKey: "",
   });
 
+  //user's inputs
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -18,9 +19,16 @@ function SongForm() {
       [name]: value,
     }));
   }
+
+  //handle form submission
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    console.log(formData);
+  }
   return (
     <div className="form-container">
-      <form>
+      <form onSubmit={handleSubmit}>
         <div className="input-group">
           <label htmlFor="songname">Song Name</label>
           <input
