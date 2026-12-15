@@ -1,4 +1,11 @@
+import { useState } from "react";
 function SongForm() {
+  const [formData, setFormData] = useState({
+    songName: "",
+    songArtist: "",
+    chordProgression: "",
+    songKey: "",
+  });
   return (
     <div className="form-container">
       <form>
@@ -13,7 +20,12 @@ function SongForm() {
         </div>
         <div className="input-group">
           <label htmlFor="artist">Artist</label>
-          <input type="text" placeholder="e.g. johnny Johnson" id="artist" />
+          <input
+            type="text"
+            placeholder="e.g. johnny Johnson"
+            id="artist"
+            name="songArtist"
+          />
         </div>
         <div className="input-group">
           <label htmlFor="chord-progression">Chord Progression</label>
@@ -28,7 +40,12 @@ function SongForm() {
 
         <div className="input-group">
           <label htmlFor="key">Key (optional)</label>
-          <input type="text" placeholder="e.g. G major" id="key" name="key" />
+          <input
+            type="text"
+            placeholder="e.g. G major"
+            id="key"
+            name="songKey"
+          />
         </div>
 
         <div className="form-buttons">
