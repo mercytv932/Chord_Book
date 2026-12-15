@@ -1,8 +1,13 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import SongForm from "../components/SongForm";
+import type { Song } from "../types/Song";
 
-function AddSong() {
+interface Props {
+  addSong: (newSong: Song) => void;
+}
+
+function AddSong({addSong}: Props) {
   const navigate = useNavigate();
   return (
     <div className="add-song">
@@ -16,7 +21,7 @@ function AddSong() {
         </button>
         <h1>Add/Edit a song</h1>
       </div>
-      <SongForm />
+      <SongForm addSong={addSong} />
     </div>
   );
 }

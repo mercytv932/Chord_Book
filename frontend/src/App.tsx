@@ -35,6 +35,10 @@ const sampleSongs: Song[] = [
 function App() {
   const [songs, setSongs] = useState<Song[]>(sampleSongs);
 
+  //add song fuction
+  function addSong(newSong: Song) {
+    setSongs((prevSongs) => [...prevSongs, newSong]);
+  }
   //toggleFavorite songs function
   function toggleFavorite(id: string) {
     setSongs((prevSongs) =>
@@ -51,12 +55,18 @@ function App() {
         <Route path="/signup" element={<SignUp />}></Route>
         <Route element={<AppLayout />}>
           <Route path="/home" element={<Home />}></Route>
-          <Route path="songs/new" element={<AddSong />}></Route>
+          <Route
+            path="songs/new"
+            element={<AddSong addSong={addSong} />}
+          ></Route>
           <Route
             path="/mysongs"
             element={<MySongs songs={songs} toggleFavorite={toggleFavorite} />}
           ></Route>
-          <Route path="/songdetails/:id" element={<SongDetails songs={songs} />}></Route>
+          <Route
+            path="/songdetails/:id"
+            element={<SongDetails songs={songs} />}
+          ></Route>
           <Route
             path="/favorites"
             element={

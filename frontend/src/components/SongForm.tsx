@@ -1,6 +1,11 @@
 import { useState } from "react";
+import type { Song } from "../types/Song";
 
-function SongForm() {
+interface Props {
+  addSong: (newSong: Song) => void;
+}
+
+function SongForm({ addSong }: Props) {
   const [formData, setFormData] = useState({
     songName: "",
     songArtist: "",
@@ -23,6 +28,12 @@ function SongForm() {
   //handle form submission
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const newSong: Song = {
+      ...formData,
+      id: crypto.randomUUID(),
+      isFavorite: false,
+    };
 
     console.log(formData);
   }
