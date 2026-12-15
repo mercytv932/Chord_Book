@@ -51,6 +51,7 @@ function SongForm({ addSong }: Props) {
             name="songName"
             value={formData.songName}
             onChange={handleChange}
+            required
           />
         </div>
         <div className="input-group">
@@ -62,6 +63,7 @@ function SongForm({ addSong }: Props) {
             name="songArtist"
             value={formData.songArtist}
             onChange={handleChange}
+            required
           />
         </div>
         <div className="input-group">
@@ -73,6 +75,7 @@ function SongForm({ addSong }: Props) {
             rows={4}
             value={formData.chordProgression}
             onChange={handleChange}
+            required
           />
           <p>Write the chords in the order you play them.</p>
         </div>
@@ -93,7 +96,11 @@ function SongForm({ addSong }: Props) {
           <button type="button" className="cancel-button">
             Cancel
           </button>
-          <button type="submit" className="save-button">
+          <button
+            type="submit"
+            className="save-button"
+            onClick={() => navigate("/mysongs")}
+          >
             Save Song →
           </button>
         </div>
