@@ -1,11 +1,13 @@
 import { useState } from "react";
 import type { Song } from "../types/Song";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
   addSong: (newSong: Song) => void;
 }
 
 function SongForm({ addSong }: Props) {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     songName: "",
     songArtist: "",
@@ -34,8 +36,8 @@ function SongForm({ addSong }: Props) {
       id: crypto.randomUUID(),
       isFavorite: false,
     };
-
-    console.log(formData);
+    addSong(newSong);
+    navigate("/mysongs");
   }
   return (
     <div className="form-container">
