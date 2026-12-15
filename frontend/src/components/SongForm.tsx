@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 function SongForm() {
   const [formData, setFormData] = useState({
     songName: "",
@@ -6,6 +7,17 @@ function SongForm() {
     chordProgression: "",
     songKey: "",
   });
+
+  function handleChange(
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
   return (
     <div className="form-container">
       <form>
@@ -16,6 +28,8 @@ function SongForm() {
             placeholder="e.g. What a beautiful name it is"
             id="songname"
             name="songName"
+            value={formData.songName}
+            onChange={handleChange}
           />
         </div>
         <div className="input-group">
@@ -25,6 +39,8 @@ function SongForm() {
             placeholder="e.g. johnny Johnson"
             id="artist"
             name="songArtist"
+            value={formData.songArtist}
+            onChange={handleChange}
           />
         </div>
         <div className="input-group">
@@ -34,6 +50,8 @@ function SongForm() {
             name="chordProgression"
             placeholder="e.g. 1 - 6 - 4 - 5"
             rows={4}
+            value={formData.chordProgression}
+            onChange={handleChange}
           />
           <p>Write the chords in the order you play them.</p>
         </div>
@@ -45,6 +63,8 @@ function SongForm() {
             placeholder="e.g. G major"
             id="key"
             name="songKey"
+            value={formData.songKey}
+            onChange={handleChange}
           />
         </div>
 
