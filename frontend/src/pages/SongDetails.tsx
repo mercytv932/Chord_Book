@@ -1,12 +1,15 @@
 import { Link, useParams } from "react-router-dom";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 import type { Song } from "../types/Song";
+import { useState } from "react";
 
 interface props {
   songs: Song[];
 }
 
 function SongDetails({ songs }: props) {
+  const [isEditing, setIsEditing] = useState(false);
+
   const { id } = useParams();
   const song = songs.find((song) => song.id === id);
 
