@@ -5,9 +5,10 @@ import { useNavigate } from "react-router-dom";
 interface Props {
   addSong?: (newSong: Song) => void;
   existingSong?: Song;
+  updateSong?: (updatedSong: Song) => void;
 }
 
-function SongForm({ addSong, existingSong }: Props) {
+function SongForm({ addSong, existingSong, updateSong }: Props) {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     songName: existingSong?.songName ?? "",

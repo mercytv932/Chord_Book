@@ -47,6 +47,13 @@ function App() {
       ),
     );
   }
+
+  // updateSong function to save song after edit
+  function updateSong(updatedSong: Song) {
+    setSongs((prevSongs) =>
+      prevSongs.map((song) => (song.id === updatedSong.id ? updatedSong : song)),
+    );
+  }
   return (
     <>
       <Routes>
@@ -65,7 +72,7 @@ function App() {
           ></Route>
           <Route
             path="/songdetails/:id"
-            element={<SongDetails songs={songs} />}
+            element={<SongDetails songs={songs} updateSong={updateSong} />}
           ></Route>
           <Route
             path="/favorites"

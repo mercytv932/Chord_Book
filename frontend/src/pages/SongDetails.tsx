@@ -3,11 +3,11 @@ import songCardImage from "../assets/songCardImage.png.jpeg";
 import type { Song } from "../types/Song";
 import { useState } from "react";
 import SongForm from "../components/SongForm";
-
 interface props {
   songs: Song[];
+  updateSong: (UpdatedSong: Song) => void;
 }
-function SongDetails({ songs }: props) {
+function SongDetails({ songs, updateSong }: props) {
   const [isEditing, setIsEditing] = useState(false);
 
   const { id } = useParams();
@@ -21,7 +21,7 @@ function SongDetails({ songs }: props) {
       <Link to="/mysongs">←</Link>
       <button onClick={() => setIsEditing(true)}>Edit</button>
       {isEditing ? (
-        <SongForm existingSong={song} />
+        <SongForm existingSong={song} updateSong={updateSong} />
       ) : (
         <>
           <div className="song-detail">
