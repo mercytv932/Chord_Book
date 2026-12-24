@@ -21,7 +21,11 @@ function SongDetails({ songs, updateSong }: props) {
       <Link to="/mysongs">←</Link>
       <button onClick={() => setIsEditing(true)}>Edit</button>
       {isEditing ? (
-        <SongForm existingSong={song} updateSong={updateSong} />
+        <SongForm
+          existingSong={song}
+          updateSong={updateSong}
+          onFinishingEditing={() => setIsEditing(false)}
+        />
       ) : (
         <>
           <div className="song-detail">

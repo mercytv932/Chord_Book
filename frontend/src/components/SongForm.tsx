@@ -6,9 +6,15 @@ interface Props {
   addSong?: (newSong: Song) => void;
   existingSong?: Song;
   updateSong?: (updatedSong: Song) => void;
+  onFinishingEditing?: () => void;
 }
 
-function SongForm({ addSong, existingSong, updateSong }: Props) {
+function SongForm({
+  addSong,
+  existingSong,
+  updateSong,
+  onFinishingEditing,
+}: Props) {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     songName: existingSong?.songName ?? "",
@@ -39,6 +45,7 @@ function SongForm({ addSong, existingSong, updateSong }: Props) {
         ...formData,
       };
       updateSong?.(updatedSong);
+      onFinishingEditing?.();
     } else {
       const newSong: Song = {
         ...formData,
