@@ -33,13 +33,21 @@ function SongForm({ addSong, existingSong, updateSong }: Props) {
   function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    const newSong: Song = {
-      ...formData,
-      id: crypto.randomUUID(),
-      isFavorite: false,
-    };
-    addSong?.(newSong);
-    navigate("/mysongs");
+    if (existingSong) {
+      const updatedSong: Song = {
+        ...existingSong,
+        ...formData,
+      };
+      updateSong?.(updatedSong);
+    } else {
+      const newSong: Song = {
+        ...formData,
+        id: crypto.randomUUID(),
+        isFavorite: false,
+      };
+      addSong?.(newSong);
+      navigate("/mysongs");
+    }
   }
   return (
     <div className="form-container">
@@ -98,11 +106,7 @@ function SongForm({ addSong, existingSong, updateSong }: Props) {
           <button type="button" className="cancel-button">
             Cancel
           </button>
-          <button
-            type="submit"
-            className="save-button"
-            onClick={() => navigate("/mysongs")}
-          >
+          <button type="submit" className="save-button">
             Save Song →
           </button>
         </div>
