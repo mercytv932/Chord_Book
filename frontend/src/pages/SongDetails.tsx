@@ -2,10 +2,11 @@ import { Link, useParams } from "react-router-dom";
 import songCardImage from "../assets/songCardImage.png.jpeg";
 import type { Song } from "../types/Song";
 import { useState } from "react";
+import SongForm from "../components/SongForm";
+
 interface props {
   songs: Song[];
 }
-
 function SongDetails({ songs }: props) {
   const [isEditing, setIsEditing] = useState(false);
 
@@ -20,7 +21,7 @@ function SongDetails({ songs }: props) {
       <Link to="/mysongs">←</Link>
       <button onClick={() => setIsEditing(true)}>Edit</button>
       {isEditing ? (
-        <p>Form will go here</p>
+        <SongForm existingSong={song} />
       ) : (
         <>
           <div className="song-detail">
