@@ -19,7 +19,8 @@ function SongDetails({ songs, updateSong }: props) {
   return (
     <div className="song-details-container">
       <Link to="/mysongs">←</Link>
-      <button onClick={() => setIsEditing(true)}>Edit</button>
+
+      {!isEditing && <button onClick={() => setIsEditing(true)}>Edit</button>}
       {isEditing ? (
         <SongForm
           existingSong={song}

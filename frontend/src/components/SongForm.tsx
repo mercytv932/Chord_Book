@@ -110,7 +110,17 @@ function SongForm({
         </div>
 
         <div className="form-buttons">
-          <button type="button" className="cancel-button">
+          <button
+            type="button"
+            className="cancel-button"
+            onClick={() => {
+              if (existingSong) {
+                onFinishingEditing?.();
+              } else {
+                navigate("/mysongs");
+              }
+            }}
+          >
             Cancel
           </button>
           <button type="submit" className="save-button">
