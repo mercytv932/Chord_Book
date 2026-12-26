@@ -5,11 +5,11 @@ import { useState } from "react";
 
 interface Props {
   songs: Song[];
-
   toggleFavorite: (id: string) => void;
+  deleteSong: (id: string) => void;
 }
 
-function MySongs({ songs, toggleFavorite }: Props) {
+function MySongs({ songs, toggleFavorite, deleteSong }: Props) {
   const [search, setSearch] = useState("");
 
   //handle search input
@@ -54,6 +54,7 @@ function MySongs({ songs, toggleFavorite }: Props) {
             chordProgression={song.chordProgression}
             isFavorite={song.isFavorite}
             onToggleFavorite={() => toggleFavorite(song.id)}
+            onDelete={()=> deleteSong(song.id)}
           />
         ))}
       </div>

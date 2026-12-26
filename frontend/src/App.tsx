@@ -51,9 +51,17 @@ function App() {
   // updateSong function to save song after edit
   function updateSong(updatedSong: Song) {
     setSongs((prevSongs) =>
-      prevSongs.map((song) => (song.id === updatedSong.id ? updatedSong : song)),
+      prevSongs.map((song) =>
+        song.id === updatedSong.id ? updatedSong : song,
+      ),
     );
   }
+
+  // Delete song/songcard button function
+  function deleteSong(id: string) {
+    setSongs((prevSongs) => prevSongs.filter((song) => song.id !== id));
+  }
+
   return (
     <>
       <Routes>
@@ -68,7 +76,13 @@ function App() {
           ></Route>
           <Route
             path="/mysongs"
-            element={<MySongs songs={songs} toggleFavorite={toggleFavorite} />}
+            element={
+              <MySongs
+                songs={songs}
+                toggleFavorite={toggleFavorite}
+                deleteSong={deleteSong}
+              />
+            }
           ></Route>
           <Route
             path="/songdetails/:id"

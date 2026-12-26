@@ -10,6 +10,7 @@ interface Props {
   chordProgression: string | number;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  onDelete?: () => void;
 }
 
 function SongCard({
@@ -20,6 +21,7 @@ function SongCard({
   chordProgression,
   isFavorite,
   onToggleFavorite,
+  onDelete,
 }: Props) {
   return (
     <div className="song-card">
@@ -51,6 +53,19 @@ function SongCard({
           color={isFavorite ? "red" : "#c084fc"}
         />
       </button>
+
+      {onDelete && (
+        <button
+          type="button"
+          onClick={() => {
+            if (window.confirm(`Delete ${songName}?`)) {
+              onDelete();
+            }
+          }}
+        >
+          Delete
+        </button>
+      )}
     </div>
   );
 }
